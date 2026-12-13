@@ -525,6 +525,57 @@ textarea:focus {
   gap: 0.45rem;
 }
 
+.highest-priority-panel {
+  margin-top: 1rem;
+}
+
+.highest-priority-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.7rem;
+}
+
+.highest-priority-card {
+  min-height: 145px;
+  border: 1px solid rgba(26, 29, 31, 0.12);
+  border-radius: 14px;
+  background: #fff;
+  padding: 0.82rem;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.highest-priority-card:hover,
+.highest-priority-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(26, 29, 31, 0.1);
+  outline: none;
+}
+
+.highest-priority-card h4 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 1rem;
+}
+
+.highest-priority-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.highest-priority-card-top .meta {
+  margin: 0;
+  text-align: right;
+}
+
+.highest-priority-empty {
+  margin: 0.9rem 0 0;
+}
+
 .spreadsheet-customizer {
   margin-top: 0.8rem;
 }

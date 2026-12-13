@@ -1308,6 +1308,14 @@ export default function App() {
     return { total, open, done, blocked, subscribed };
   }, [visibleDemands, subscriptions, currentUser?.id]);
 
+  const highestPriorityDemands = useMemo(
+    () =>
+      visibleDemands
+        .filter((item) => (item.state ?? item.status) !== 'Done')
+        .slice(0, 5),
+    [visibleDemands]
+  );
+
   const selectedSpreadsheetFields = useMemo(
     () => sanitizeSpreadsheetColumns(spreadsheetColumns).map((key) => demandFieldByKey[key]).filter(Boolean),
     [spreadsheetColumns]
@@ -3741,6 +3749,51 @@ export default function App() {
               <p>Subscribed</p>
               <h2>{dashboardCounts.subscribed}</h2>
             </article>
+          </section>
+
+          <section className="panel highest-priority-panel" aria-labelledby="highest-priority-heading">
+            <div className="board-head">
+              <div>
+                <p className="eyebrow">Homepage Priority</p>
+                <h3 id="highest-priority-heading">Highest Priority Hiring Demands</h3>
+              </div>
+              <button type="button" className="btn-secondary" onClick={() => setPage(pages.allOpen)}>
+                View All Open
+              </button>
+            </div>
+
+            {highestPriorityDemands.length === 0 ? (
+              <p className="empty-state highest-priority-empty">No active high-priority demands in your current view.</p>
+            ) : (
+              <ul className="highest-priority-list" aria-label="Highest priority hiring demands">
+                {highestPriorityDemands.map((item) => (
+                  <li
+                    key={item.id}
+                    className="highest-priority-card"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => openDemandDetails(item.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        openDemandDetails(item.id);
+                      }
+                    }}
+                  >
+                    <div className="highest-priority-card-top">
+                      <span className={`badge priority-${String(item.priority || 'Medium').toLowerCase()}`}>
+                        {item.priority || 'Medium'}
+                      </span>
+                      <span className="meta">Need: {item.needDate ?? item.dueDate ?? 'Not set'}</span>
+                    </div>
+                    <h4>{item.demandTitle ?? item.title}</h4>
+                    <p className="meta">
+                      {item.project || 'Unspecified project'} · {item.positionTitle || 'Unspecified position'}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
 
           <section className="panel board-panel dashboard-panel">
